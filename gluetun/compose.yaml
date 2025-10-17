@@ -9,6 +9,8 @@ services:
       - /dev/net/tun:/dev/net/tun
     environment:
       - HTTP_CONTROL_SERVER_ADDRESS=0.0.0.0:80
+    volumes:
+      - gluetun_config:/gluetun
     sysctls:
       - net.ipv6.conf.all.disable_ipv6=0
     restart: unless-stopped
