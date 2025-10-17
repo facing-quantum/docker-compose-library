@@ -1,0 +1,13 @@
+services:
+  webhook:
+    extends:
+      file: ../_common/compose.yaml
+      service: linuxserver-common
+    image: ghcr.io/linuxserver-labs/webhook:latest
+    environment:
+      - EXTRA_PARAM=-hotreload -http-methods string POST #watch hooks file for changes and reload them automatically
+    volumes:
+      - webhook_config:/config
+    read_only: true
+    user: 1026:101
+    
