@@ -1,6 +1,6 @@
 services:
   uptime-kuma:
-    image: louislam/uptime-kuma:alpine
+    image: louislam/uptime-kuma:2.0.0-beta.4
     labels:
       - com.centurylinklabs.watchtower.enable=true
     restart: on-failure
