@@ -1,0 +1,8 @@
+services:
+  tor:
+    image: torvpn
+    build: .
+    volumes:
+      - tor_config:/config
+      - tor_data:/var/lib/tor
+    restart: always
