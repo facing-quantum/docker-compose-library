@@ -35,6 +35,12 @@ services:
       service: nginx
     network_mode: service:wireguard
 
+  tor:
+    extends:
+      file: tor/compose.yaml
+      service: tor
+    network_mode: service:wireguard
+
   wireguard:
     extends:
       file: linuxserver.io/wireguard/compose.yaml
