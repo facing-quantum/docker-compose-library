@@ -1,6 +1,6 @@
 services:
   nebula:
-    image: nebula:latest
+    image: nebula:local
     build: .
     cap_add:
       - NET_ADMIN

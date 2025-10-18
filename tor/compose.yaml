@@ -1,6 +1,6 @@
 services:
   tor:
-    image: torvpn
+    image: torvpn:local
     build: .
     volumes:
       - tor_config:/config
