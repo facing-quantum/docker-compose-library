@@ -1,0 +1,9 @@
+services:
+  atuin:
+    image: ghcr.io/atuinsh/atuin:latest
+    command: start
+    expose:
+      - 8888
+    labels:
+      - com.centurylinklabs.watchtower.enable=true
+    restart: on-failure

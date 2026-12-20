@@ -1,0 +1,67 @@
+# One Postgres shared by app stacks, so depends_on can order them.
+# Host paths, env files and per-host pins belong in the deploying stack's
+# compose.override.yaml: relative paths here would resolve against this repo.
+services:
+  postgres:
+    extends:
+      file: postgres/compose.yaml
+      service: postgres
+    networks:
+      - default
+
+  atuin:
+    extends:
+      file: atuin/compose.yaml
+      service: atuin
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - default
+      - services_backend
+
+  buzz-relay:
+    extends:
+      file: buzz/compose.yaml
+      service: buzz-relay
+    depends_on:
+      postgres:
+        condition: service_healthy
+      buzz-redis:
+        condition: service_healthy
+      buzz-minio:
+        condition: service_healthy
+      buzz-minio-init:
+        condition: service_completed_successfully
+    networks:
+      - default
+      - services_backend
+
+  buzz-redis:
+    extends:
+      file: buzz/compose.yaml
+      service: buzz-redis
+    networks:
+      - default
+
+  buzz-minio:
+    extends:
+      file: buzz/compose.yaml
+      service: buzz-minio
+    networks:
+      - default
+
+  buzz-minio-init:
+    extends:
+      file: buzz/compose.yaml
+      service: buzz-minio-init
+    depends_on:
+      buzz-minio:
+        condition: service_healthy
+    networks:
+      - default
+
+networks:
+  default:
+  services_backend:
+    external: true
